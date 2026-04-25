@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { toast } from "react-hot-toast";
+import { API_URL } from "../../utils/apiUrl";
 
 // ── Lifecycle event config ──────────────────────────────────────────────────
 const LIFECYCLE_EVENTS = [
@@ -42,7 +43,7 @@ const QRScreen = () => {
             try {
                 // Public endpoint — no auth needed so QR scanning works on mobile too
                 const res = await axios.get(
-                    `${import.meta.env.VITE_API_URL}/api/products/public/${productID}`
+                    `${API_URL}/api/products/public/${productID}`
                 );
                 setProduct(res.data);
             } catch (error) {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams, Link } from "react-router-dom";
+import { API_URL } from "../../utils/apiUrl";
 
 // ── Lifecycle event config ──────────────────────────────────────────────────
 const LIFECYCLE_EVENTS = [
@@ -35,7 +36,7 @@ const ProductPublicDetails = () => {
     useEffect(() => {
         const fetchPublicDetails = async () => {
             try {
-                const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/products/public/${productID}`);
+                const res = await axios.get(`${API_URL}/api/products/public/${productID}`);
                 setProduct(res.data);
             } catch (error) {
                 console.error("Public fetch error", error);
