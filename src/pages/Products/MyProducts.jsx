@@ -27,6 +27,7 @@ const getEventConfig = (eventType) => {
   };
 };
 //
+
 // ── DrawerContent component ─────────────────────────────────────────────────
 const DrawerContent = ({ product, token, onClose, onUpdate, handleToggleSell }) => {
   const [addingEvent, setAddingEvent] = useState(false);
